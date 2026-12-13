@@ -28,22 +28,35 @@ def reference_files(guides):
     return files
 
 
-def existing_matches(destination, source, guides, files):
-    if destination.is_symlink() or not destination.is_dir():
-        return False
+def existing_differences(destination, source, guides, files):
+    if destination.is_symlink():
+        return ["The installed bundle is a symbolic link."]
+    if not destination.is_dir():
+        return ["Expected an installed skill directory."]
 
     wanted = {Path("SKILL.md"): source}
     wanted.update({Path("references") / file.relative_to(guides): file for file in files})
-    existing = {}
-    for path in destination.rglob("*"):
-        if path.is_symlink():
-            return False
-        if path.is_file():
-            existing[path.relative_to(destination)] = path
-    return existing.keys() == wanted.keys() and all(
-        existing[rel].read_bytes() == source_file.read_bytes()
-        for rel, source_file in wanted.items()
-    )
+    existing = {
+        path.relative_to(destination): path
+        for path in destination.rglob("*")
+        if path.is_symlink() or path.is_file()
+    }
+    differences = []
+    for relative in sorted(wanted.keys() | existing.keys()):
+        source_file = wanted.get(relative)
+        installed_file = existing.get(relative)
+        if installed_file is None:
+            reason = "Missing file"
+        elif installed_file.is_symlink():
+            reason = "Symbolic link"
+        elif source_file is None:
+            reason = "Unexpected file"
+        elif installed_file.read_bytes() != source_file.read_bytes():
+            reason = "Modified file"
+        else:
+            continue
+        differences.append(f"{reason} {relative.as_posix()}")
+    return differences
 
 
 def install(project, hosts, source_root):
@@ -64,8 +77,13 @@ def install(project, hosts, source_root):
         for name, source in sources.items():
             destination = destination_root / name
             if destination.exists() or destination.is_symlink():
-                if not existing_matches(destination, source, guides, files):
-                    raise ValueError(f"Existing skill differs and was left in place: {destination}")
+                differences = existing_differences(destination, source, guides, files)
+                if differences:
+                    details = "\n".join(f"  {difference}" for difference in differences)
+                    raise ValueError(
+                        f"Existing skill differs at {destination}.\n{details}\n"
+                        f"Move the existing bundle outside {destination_root}, then rerun the installer."
+                    )
                 unchanged.append(destination)
             else:
                 pending.append((destination, source))
