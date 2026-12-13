@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "artifact": "project-brief",
+  "mode": "bootstrap",
+  "goal": "Help prospective visitors plan a visit and reach an existing contact channel.",
+  "audience": [
+    "People deciding whether and when to visit."
+  ],
+  "journeys": [
+    "Find opening hours and a map link.",
+    "Reach the existing contact channel."
+  ],
+  "constraints": [
+    "The site must be usable on a phone.",
+    "A designated maintainer will update the details occasionally."
+  ],
+  "out_of_scope": [
+    "Accounts, payments and an enquiry form."
+  ],
+  "success_criteria": [
+    "A visitor can find the verified details and use the contact link on a narrow phone layout."
+  ],
+  "repository_context": [],
+  "topics": [
+    {
+      "topic": "project-planning",
+      "status": "applicable",
+      "reason": "Plan the first public visit journey.",
+      "next_evidence": null
+    },
+    {
+      "topic": "design-content",
+      "status": "applicable",
+      "reason": "Confirm practical copy, mobile layout and keyboard access.",
+      "next_evidence": null
+    },
+    {
+      "topic": "frontend-discovery",
+      "status": "applicable",
+      "reason": "Add basic metadata and a public route.",
+      "next_evidence": null
+    },
+    {
+      "topic": "architecture-backend-data",
+      "status": "applicable",
+      "reason": "Choose how to publish and maintain stable content.",
+      "next_evidence": null
+    },
+    {
+      "topic": "identity-security-privacy",
+      "status": "applicable",
+      "reason": "Review what external links expose. Accounts and personal data collection are outside this first version.",
+      "next_evidence": null
+    },
+    {
+      "topic": "integrations-ai",
+      "status": "inapplicable",
+      "reason": "The page links to an existing contact channel and needs no provider credential or model integration.",
+      "next_evidence": null
+    },
+    {
+      "topic": "testing-delivery-operations",
+      "status": "applicable",
+      "reason": "Review the preview and verify basic delivery.",
+      "next_evidence": null
+    }
+  ],
+  "decisions": [
+    {
+      "question": "How should the first version serve the visit information?",
+      "options": [
+        "Static pages with source edits",
+        "Managed content editor"
+      ],
+      "selected": "Static pages with source edits",
+      "reason": "The example has infrequent changes and a maintainer who can make them."
+    }
+  ],
+  "evidence": []
+}

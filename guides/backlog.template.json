@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "artifact": "backlog-proposal",
+  "mode": "bootstrap",
+  "target_repository": null,
+  "publication_state": "draft",
+  "goal": "",
+  "milestones": [
+    {
+      "id": "M1",
+      "action": "add",
+      "existing_ref": null,
+      "title": "",
+      "outcome": "",
+      "exit_criteria": [],
+      "depends_on": [],
+      "reason": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "action": "add",
+      "existing_ref": null,
+      "topic": "project-planning",
+      "milestone_id": "M1",
+      "title": "",
+      "outcome": "",
+      "scope": [],
+      "depends_on": [],
+      "acceptance_criteria": [],
+      "verification": [
+        {
+          "method": "",
+          "environment": "",
+          "expectation": "",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": ""
+    }
+  ],
+  "open_decisions": []
+}

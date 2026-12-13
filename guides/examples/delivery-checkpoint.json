@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "artifact": "delivery-checkpoint",
+  "mode": "resume",
+  "visibility": "shareable",
+  "target": {
+    "repository": "fictional room schedule",
+    "revision": "release-candidate-2",
+    "environment": "CI and preview"
+  },
+  "goal": "Resume the release of the public room schedule after the date filter merges.",
+  "phase": "blocked",
+  "topics": {
+    "project-planning": {
+      "coverage": "reviewed",
+      "summary": "The filter issue closed after merge. The existing release QA issue still owns preview verification.",
+      "evidence_ids": ["E1"],
+      "gap": null
+    },
+    "frontend-discovery": {
+      "coverage": "partial",
+      "summary": "The schedule journey needs a fresh preview check against the intended release.",
+      "evidence_ids": [],
+      "gap": "The serving revision and preview behavior are unknown."
+    },
+    "testing-delivery-operations": {
+      "coverage": "reviewed",
+      "summary": "The candidate's required integration check failed.",
+      "evidence_ids": ["E2"],
+      "gap": "A passing check on the corrected candidate and a preview result are pending."
+    }
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "claim": "The filter change is merged, its issue is closed, and the release QA issue is open.",
+      "source": "Fictional tracker snapshot",
+      "revision": null,
+      "environment": "tracker",
+      "status": "observed"
+    },
+    {
+      "id": "E2",
+      "claim": "The required integration check failed at the release candidate.",
+      "source": "Fictional release CI job",
+      "revision": "release-candidate-2",
+      "environment": "CI",
+      "status": "observed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Required schedule integration check",
+      "environment": "CI",
+      "result": "failed",
+      "evidence_id": "E2",
+      "detail": "Record the next result against the corrected candidate revision."
+    },
+    {
+      "name": "Date filtering on the release preview",
+      "environment": "preview",
+      "result": "not-run",
+      "evidence_id": null,
+      "detail": "Confirm the serving revision before checking date filtering with real schedule data."
+    }
+  ],
+  "next_action": "Use the existing release QA issue to track the failed check and pending preview verification."
+}

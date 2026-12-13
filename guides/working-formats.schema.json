@@ -1,0 +1,440 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/brief"
+    },
+    {
+      "$ref": "#/$defs/backlog"
+    }
+  ],
+  "$defs": {
+    "brief": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "artifact": {
+          "const": "project-brief"
+        },
+        "mode": {
+          "enum": [
+            "bootstrap",
+            "existing-repository",
+            "focused-issue"
+          ]
+        },
+        "goal": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "journeys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "out_of_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "success_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "repository_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "topic": {
+                "enum": [
+                  "project-planning",
+                  "design-content",
+                  "frontend-discovery",
+                  "architecture-backend-data",
+                  "identity-security-privacy",
+                  "integrations-ai",
+                  "testing-delivery-operations"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "applicable",
+                  "deferred",
+                  "inapplicable",
+                  "unknown"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              },
+              "next_evidence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "topic",
+              "status",
+              "reason",
+              "next_evidence"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "selected": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "question",
+              "options",
+              "selected",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "revision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "environment": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "observed",
+                  "reported",
+                  "proposed",
+                  "unknown",
+                  "not-run",
+                  "blocked"
+                ]
+              }
+            },
+            "required": [
+              "claim",
+              "source",
+              "revision",
+              "environment",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "artifact",
+        "mode",
+        "goal",
+        "audience",
+        "journeys",
+        "constraints",
+        "out_of_scope",
+        "success_criteria",
+        "repository_context",
+        "topics",
+        "decisions",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "backlog": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "artifact": {
+          "const": "backlog-proposal"
+        },
+        "mode": {
+          "enum": [
+            "bootstrap",
+            "existing-repository",
+            "focused-issue"
+          ]
+        },
+        "target_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_state": {
+          "const": "draft"
+        },
+        "goal": {
+          "type": "string"
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "keep",
+                  "revise",
+                  "add"
+                ]
+              },
+              "existing_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "exit_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "action",
+              "existing_ref",
+              "title",
+              "outcome",
+              "exit_criteria",
+              "depends_on",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "keep",
+                  "revise",
+                  "add"
+                ]
+              },
+              "existing_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "topic": {
+                "enum": [
+                  "project-planning",
+                  "design-content",
+                  "frontend-discovery",
+                  "architecture-backend-data",
+                  "identity-security-privacy",
+                  "integrations-ai",
+                  "testing-delivery-operations"
+                ]
+              },
+              "milestone_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "depends_on": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "acceptance_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "verification": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "method": {
+                      "type": "string"
+                    },
+                    "environment": {
+                      "type": "string"
+                    },
+                    "expectation": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "enum": [
+                        "observed",
+                        "reported",
+                        "not-run",
+                        "blocked",
+                        "unknown"
+                      ]
+                    },
+                    "evidence_ref": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "method",
+                    "environment",
+                    "expectation",
+                    "status",
+                    "evidence_ref"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "action",
+              "existing_ref",
+              "topic",
+              "milestone_id",
+              "title",
+              "outcome",
+              "scope",
+              "depends_on",
+              "acceptance_criteria",
+              "verification",
+              "labels",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "open_decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "artifact",
+        "mode",
+        "target_repository",
+        "publication_state",
+        "goal",
+        "milestones",
+        "issues",
+        "open_decisions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

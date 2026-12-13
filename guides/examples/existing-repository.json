@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "artifact": "backlog-proposal",
+  "mode": "existing-repository",
+  "target_repository": null,
+  "publication_state": "draft",
+  "goal": "Make room availability reliable on the public schedule.",
+  "milestones": [
+    {
+      "id": "M1",
+      "action": "keep",
+      "existing_ref": "milestone:2",
+      "title": "Room availability is reliable",
+      "outcome": "Visitors see the latest availability after changing dates.",
+      "exit_criteria": [
+        "Date changes produce one intended request in staging.",
+        "On a fetch failure visitors can identify stale availability and retry."
+      ],
+      "depends_on": [],
+      "reason": "The existing milestone already describes the same outcome."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "action": "keep",
+      "existing_ref": "#12",
+      "topic": "frontend-discovery",
+      "milestone_id": "M1",
+      "title": "Fetch room availability after a date change",
+      "outcome": "The schedule refreshes when a visitor selects a different date.",
+      "scope": [
+        "Existing date filter and fetch logic"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Changing dates refreshes the schedule in the covered fixture."
+      ],
+      "verification": [
+        {
+          "method": "Component fixture",
+          "environment": "local fixture",
+          "expectation": "Selecting another date displays the matching time slots.",
+          "status": "observed",
+          "evidence_ref": "fixture result recorded in example issue #12"
+        }
+      ],
+      "labels": [],
+      "reason": "Reuse the completed implementation issue and retain the recorded fixture evidence."
+    },
+    {
+      "id": "I2",
+      "action": "revise",
+      "existing_ref": "#39",
+      "topic": "testing-delivery-operations",
+      "milestone_id": "M1",
+      "title": "Verify date changes against the staging API",
+      "outcome": "Validate request count and recovery on the deployed preview.",
+      "scope": [
+        "Existing staging verification issue"
+      ],
+      "depends_on": [
+        "I1"
+      ],
+      "acceptance_criteria": [
+        "One request is sent per intentional date change.",
+        "After a failed request, the prior results are visibly stale and retry refreshes the selected date."
+      ],
+      "verification": [
+        {
+          "method": "Browser network and visible state",
+          "environment": "staging",
+          "expectation": "Capture the request count, preserve the failed-request feedback and verify retry.",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": "Expand the existing QA issue to capture the missing real API and stale-state checks."
+    },
+    {
+      "id": "I3",
+      "action": "add",
+      "existing_ref": null,
+      "topic": "design-content",
+      "milestone_id": "M1",
+      "title": "Check availability feedback with a screen reader",
+      "outcome": "Visitors using a screen reader can tell that results are stale and retry.",
+      "scope": [
+        "Status announcement and keyboard-accessible retry"
+      ],
+      "depends_on": [
+        "I1"
+      ],
+      "acceptance_criteria": [
+        "A screen reader announces important state changes.",
+        "Retry is reachable with visible focus and has a meaningful name."
+      ],
+      "verification": [
+        {
+          "method": "Keyboard and screen reader walkthrough",
+          "environment": "staging",
+          "expectation": "A successful refresh and a failed refresh have distinguishable feedback.",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": "Existing issues cover data and network behavior without covering this interaction."
+    }
+  ],
+  "open_decisions": []
+}

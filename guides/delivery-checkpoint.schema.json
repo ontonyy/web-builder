@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Website delivery checkpoint",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "artifact", "mode", "visibility", "target", "goal", "phase", "topics", "evidence", "checks", "next_action"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "artifact": {"const": "delivery-checkpoint"},
+    "mode": {"enum": ["bootstrap", "resume", "deliver", "capture"]},
+    "visibility": {"enum": ["private", "shareable"]},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "revision", "environment"],
+      "properties": {
+        "repository": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "environment": {"type": "string", "minLength": 1}
+      }
+    },
+    "goal": {"type": "string", "minLength": 1},
+    "phase": {"enum": ["planned", "in-progress", "blocked", "complete"]},
+    "topics": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": ["project-planning", "design-content", "frontend-discovery", "architecture-backend-data", "identity-security-privacy", "integrations-ai", "testing-delivery-operations"]
+      },
+      "additionalProperties": {"$ref": "#/$defs/topic"}
+    },
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}},
+    "private_register": {"type": "string", "minLength": 1},
+    "next_action": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"visibility": {"const": "shareable"}}},
+      "then": {"not": {"required": ["private_register"]}}
+    },
+    {
+      "if": {"properties": {"mode": {"const": "capture"}}},
+      "then": {"properties": {"topics": {"minProperties": 7}}}
+    }
+  ],
+  "$defs": {
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["coverage", "summary", "evidence_ids", "gap"],
+      "properties": {
+        "coverage": {"enum": ["reviewed", "partial", "unknown", "not-applicable"]},
+        "summary": {"type": "string", "minLength": 1},
+        "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "gap": {"type": ["string", "null"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "claim", "source", "revision", "environment", "status"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "claim": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "revision": {"type": ["string", "null"]},
+        "environment": {"type": "string", "minLength": 1},
+        "status": {"enum": ["observed", "reported", "planned", "proposed", "blocked", "not-run", "unknown", "superseded"]}
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "environment", "result", "evidence_id", "detail"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "environment": {"type": "string", "minLength": 1},
+        "result": {"enum": ["passed", "failed", "not-run", "blocked", "not-applicable", "unknown"]},
+        "evidence_id": {"type": ["string", "null"]},
+        "detail": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"result": {"enum": ["passed", "failed"]}}},
+          "then": {"properties": {"evidence_id": {"type": "string", "minLength": 1}}}
+        }
+      ]
+    }
+  }
+}

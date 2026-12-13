@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "artifact": "delivery-patterns",
+  "patterns": [
+    {
+      "id": "resume-from-current-evidence",
+      "topic": "project-planning",
+      "apply_when": "A saved backlog or checkpoint will be used to resume work.",
+      "procedure": [
+        "Recheck the work item's state, linked change and intended release revision.",
+        "Keep completed scope in history and assign remaining work to the backlog item that owns it."
+      ],
+      "evidence_to_check": ["Current issue and change status", "Check outcome at the intended revision"]
+    },
+    {
+      "id": "verify-the-user-facing-surface",
+      "topic": "design-content",
+      "apply_when": "Requirements or interface decisions are documented outside the user-facing project.",
+      "procedure": [
+        "Trace the journey to the component or content that users actually encounter.",
+        "Check applicable copy, translations, keyboard behavior and failure states on that surface."
+      ],
+      "evidence_to_check": ["Interface implementation", "Preview observation or design review"]
+    },
+    {
+      "id": "trace-contract-to-client-state",
+      "topic": "frontend-discovery",
+      "apply_when": "The frontend depends on a separate API contract.",
+      "procedure": [
+        "Find the client route and the API operation it calls.",
+        "Compare loading, success, empty and error states with the implemented client behavior."
+      ],
+      "evidence_to_check": ["API contract and handler", "Client call site", "Browser result"]
+    },
+    {
+      "id": "distinguish-fresh-schema-from-upgrade",
+      "topic": "architecture-backend-data",
+      "apply_when": "A baseline can bootstrap new databases and older environments have their own migration history.",
+      "procedure": [
+        "Write down the supported starting schema states and the migration owner.",
+        "Verify fresh setup and upgrade from the relevant deployed state as separate scenarios."
+      ],
+      "evidence_to_check": ["Migration history for the target environment", "Fresh setup and upgrade results"]
+    },
+    {
+      "id": "verify-identity-and-access-boundaries",
+      "topic": "identity-security-privacy",
+      "apply_when": "A user-facing action accesses private records or files.",
+      "procedure": [
+        "Identify which component verifies the caller and which component authorizes the operation.",
+        "Record the data each component can expose and verify the applicable allow and deny cases with test accounts or fixtures."
+      ],
+      "evidence_to_check": ["Ownership and access contract", "Role and object authorization tests", "Reviewed disclosure boundary"]
+    },
+    {
+      "id": "verify-provider-path-at-each-level",
+      "topic": "integrations-ai",
+      "apply_when": "An integration may be disabled or may have fixture-only verification.",
+      "procedure": [
+        "Record what is wired, the conditions under which it is enabled, and which inputs may leave the application.",
+        "Track simulated responses and authorized provider checks as separate evidence."
+      ],
+      "evidence_to_check": ["Adapter, flags and failure path", "Fixture result", "Authorized environment-specific provider result"]
+    },
+    {
+      "id": "bind-verification-to-revision-and-environment",
+      "topic": "testing-delivery-operations",
+      "apply_when": "A release decision depends on local, CI or deployed checks.",
+      "procedure": [
+        "Record the check result, revision, environment and source separately from the work item's status.",
+        "Carry each missing release-critical check into the handoff with the owner or the dependency that blocks it."
+      ],
+      "evidence_to_check": ["Check report", "Deployment revision and configuration mode", "Open release checks"]
+    }
+  ]
+}
