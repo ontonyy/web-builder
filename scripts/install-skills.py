@@ -70,6 +70,24 @@ def install(project, hosts, source_root):
             else:
                 pending.append((destination, source))
 
+    pending_roots = dict.fromkeys(destination.parent for destination, _ in pending)
+    for destination_root in pending_roots:
+        probe_parent = next(
+            (
+                directory
+                for directory in (destination_root, destination_root.parent)
+                if directory.is_dir()
+            ),
+            project,
+        )
+        try:
+            with tempfile.TemporaryDirectory(prefix=".web-builder-", dir=probe_parent):
+                pass
+        except OSError as error:
+            raise ValueError(
+                f"Cannot write skill destination {destination_root} ({error.strerror})."
+            ) from error
+
     for destination, source in pending:
         parent = destination.parent
         parent.mkdir(parents=True, exist_ok=True)
