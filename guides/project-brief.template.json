@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "artifact": "project-brief",
+  "mode": "bootstrap",
+  "goal": "",
+  "audience": [],
+  "journeys": [],
+  "constraints": [],
+  "out_of_scope": [],
+  "success_criteria": [],
+  "repository_context": [],
+  "topics": [
+    {
+      "topic": "project-planning",
+      "status": "unknown",
+      "reason": "Resolve intended user outcomes, scope, priorities, and unresolved decisions.",
+      "next_evidence": null
+    },
+    {
+      "topic": "design-content",
+      "status": "unknown",
+      "reason": "Resolve navigation, content, design and accessibility.",
+      "next_evidence": null
+    },
+    {
+      "topic": "frontend-discovery",
+      "status": "unknown",
+      "reason": "Resolve rendering, interaction states, discovery and performance.",
+      "next_evidence": null
+    },
+    {
+      "topic": "architecture-backend-data",
+      "status": "unknown",
+      "reason": "Resolve boundaries, data needs and stack choices.",
+      "next_evidence": null
+    },
+    {
+      "topic": "identity-security-privacy",
+      "status": "unknown",
+      "reason": "Resolve access and personal data requirements.",
+      "next_evidence": null
+    },
+    {
+      "topic": "integrations-ai",
+      "status": "unknown",
+      "reason": "Resolve whether any provider, automation or AI capability is necessary.",
+      "next_evidence": null
+    },
+    {
+      "topic": "testing-delivery-operations",
+      "status": "unknown",
+      "reason": "Resolve acceptance checks, release and maintenance.",
+      "next_evidence": null
+    }
+  ],
+  "decisions": [],
+  "evidence": []
+}

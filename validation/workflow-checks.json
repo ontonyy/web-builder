@@ -1,0 +1,68 @@
+{
+  "workflow_content_sha256": "54f8acf9adfe313cd67668e63ef5ff0b0fe7764a1783708609ca6051109bfd35",
+  "fingerprint_scope": "Skill definitions and shared guides, templates and examples. File names and content digests sorted by repository-relative path.",
+  "environment": "Disposable local projects with fictional inputs and a local tracker fixture.",
+  "install": {
+    "status": "passed",
+    "hosts": [
+      "Codex",
+      "Claude Code"
+    ],
+    "skills_per_host": 7,
+    "evidence": "Verified both installed directory trees against the source definitions and reference files. Single-host install, identical reinstall and conflict preservation were checked in temporary projects."
+  },
+  "walkthroughs": [
+    {
+      "host": "Codex",
+      "scenario": "bootstrap a public information page",
+      "status": "passed",
+      "evidence": "Produced a site brief, two observable milestones and four issues. Each issue had planned verification and the plan left the editor workflow as a decision."
+    },
+    {
+      "host": "Codex",
+      "scenario": "review an existing application backlog",
+      "status": "passed",
+      "evidence": "Reused one closed implementation issue and revised an existing staging QA issue. Kept fixture and live evidence distinct and linked missing live checks to the release milestone."
+    },
+    {
+      "host": "Codex",
+      "scenario": "focused accessibility issue",
+      "status": "passed",
+      "evidence": "Used the design and content skill to compare the status copy with keyboard and screen-reader evidence. Returned a bounded verification handoff with the check marked not run."
+    },
+    {
+      "host": "Claude Code",
+      "scenario": "bootstrap, existing repository and focused issue",
+      "status": "deferred",
+      "evidence": "Live walkthroughs deferred. Directory installation is verified separately."
+    }
+  ],
+  "limitations": [
+    "Walkthroughs used explicit skill invocation.",
+    "Results describe synthetic planning and review outputs. Target application behavior and GitHub tracker writes were outside the exercise."
+  ],
+  "delivery_pilot": {
+    "host": "Codex",
+    "scope": "Install and read-only capture in an existing backend repository",
+    "installation": "Fresh installation and identical reinstall each enumerated all eight skills.",
+    "capture": "The workflow produced a private checkpoint across all seven topics and a separate shareable collection of conditional patterns.",
+    "validation": [
+      "The installed skill passed frontmatter validation.",
+      "The private checkpoint and shareable example passed schema validation and evidence reference checks.",
+      "The pilot checked source paths and kept the tracker snapshot, source observations and unrun runtime checks distinct."
+    ],
+    "limits": "Application tests, live tracker updates, provider checks and deployment were outside the pilot. The fingerprint above records the earlier synthetic walkthroughs."
+  },
+  "installable_pack": {
+    "environment": "Disposable local projects with writable skill directories.",
+    "codex_cli": "0.177.3",
+    "checks": [
+      "The Codex installer created all eight skill bundles and an identical reinstall reused them.",
+      "A fresh Codex app server listed all eight enabled skills at their project-local paths, including web-builder-deliver.",
+      "The Claude Code installer created all eight skill bundles.",
+      "All 79 local Markdown links checked across the README, source guides, and installed skill entry points resolved.",
+      "All four topic-analysis tests passed, including execution from both hosts' installed bundle layouts."
+    ],
+    "limits": "Codex verification covered skill discovery. The independent project pilot and Claude Code invocation are pending."
+  }
+}

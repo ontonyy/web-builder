@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "artifact": "backlog-proposal",
+  "mode": "bootstrap",
+  "target_repository": null,
+  "publication_state": "draft",
+  "goal": "Help prospective visitors find opening hours, location and a contact route.",
+  "milestones": [
+    {
+      "id": "M1",
+      "action": "add",
+      "existing_ref": null,
+      "title": "Visitors can plan a visit",
+      "outcome": "A visitor can find practical visit details on their phone.",
+      "exit_criteria": [
+        "Hours, address and the contact route are approved and visible on the preview.",
+        "A narrow-screen and keyboard pass covers the visit journey."
+      ],
+      "depends_on": [],
+      "reason": "Delivers the minimum public journey."
+    }
+  ],
+  "issues": [
+    {
+      "id": "I1",
+      "action": "add",
+      "existing_ref": null,
+      "topic": "design-content",
+      "milestone_id": "M1",
+      "title": "Approve visit details",
+      "outcome": "Visitors get accurate directions and opening hours.",
+      "scope": [
+        "Hours, address and contact information"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "The content owner confirms the current copy and contact destination."
+      ],
+      "verification": [
+        {
+          "method": "Content review",
+          "environment": "draft content",
+          "expectation": "Approved copy and a working contact destination are recorded.",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": "The page depends on current information."
+    },
+    {
+      "id": "I2",
+      "action": "add",
+      "existing_ref": null,
+      "topic": "frontend-discovery",
+      "milestone_id": "M1",
+      "title": "Publish the visit page to a preview",
+      "outcome": "Visitors can locate the hours, address and contact link on a small screen.",
+      "scope": [
+        "Public page, navigation link and metadata"
+      ],
+      "depends_on": [
+        "I1"
+      ],
+      "acceptance_criteria": [
+        "The three details appear on a narrow phone layout.",
+        "The contact link is reachable and operable with a keyboard."
+      ],
+      "verification": [
+        {
+          "method": "Browser walkthrough",
+          "environment": "preview",
+          "expectation": "The visit details are readable and the contact link works via keyboard.",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": "Delivers a small site without a form or account system."
+    },
+    {
+      "id": "I3",
+      "action": "add",
+      "existing_ref": null,
+      "topic": "testing-delivery-operations",
+      "milestone_id": "M1",
+      "title": "Record launch evidence",
+      "outcome": "The release owner has a reviewable preview and launch checklist.",
+      "scope": [
+        "Preview link and verifications for the public page"
+      ],
+      "depends_on": [
+        "I2"
+      ],
+      "acceptance_criteria": [
+        "Each milestone check has a result and environment.",
+        "The owner can identify the preview build under review."
+      ],
+      "verification": [
+        {
+          "method": "Release review",
+          "environment": "preview",
+          "expectation": "The preview URL and checks identify the same build.",
+          "status": "not-run",
+          "evidence_ref": null
+        }
+      ],
+      "labels": [],
+      "reason": "Keeps the launch decision tied to the preview."
+    }
+  ],
+  "open_decisions": [
+    "Confirm who owns updates to public opening hours."
+  ]
+}

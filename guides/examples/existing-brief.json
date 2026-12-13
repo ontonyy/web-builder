@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "artifact": "project-brief",
+  "mode": "existing-repository",
+  "goal": "Gather release evidence for the public room schedule.",
+  "audience": [
+    "People looking for an available room."
+  ],
+  "journeys": [
+    "Change the schedule date and see the expected room availability.",
+    "Recover from an availability lookup failure."
+  ],
+  "constraints": [
+    "Reuse existing tracker work when it covers the outcome."
+  ],
+  "out_of_scope": [
+    "Redesigning the reservation service."
+  ],
+  "success_criteria": [
+    "Review staging request count, stale-state recovery, and accessible status feedback."
+  ],
+  "repository_context": [
+    "Fictional example with a closed implementation issue, an open staging QA issue, and an existing release milestone."
+  ],
+  "topics": [
+    {
+      "topic": "project-planning",
+      "status": "applicable",
+      "reason": "Keep the release milestone and reconcile overlapping tracker items.",
+      "next_evidence": null
+    },
+    {
+      "topic": "design-content",
+      "status": "applicable",
+      "reason": "Verify announcements and keyboard retry.",
+      "next_evidence": null
+    },
+    {
+      "topic": "frontend-discovery",
+      "status": "applicable",
+      "reason": "Review fetch and stale-state behavior.",
+      "next_evidence": null
+    },
+    {
+      "topic": "architecture-backend-data",
+      "status": "applicable",
+      "reason": "Identify the date-based availability API contract and check request behavior.",
+      "next_evidence": null
+    },
+    {
+      "topic": "identity-security-privacy",
+      "status": "applicable",
+      "reason": "Review the public response boundary for accidental disclosure of booking data.",
+      "next_evidence": null
+    },
+    {
+      "topic": "integrations-ai",
+      "status": "inapplicable",
+      "reason": "The selected release outcome does not introduce a provider or AI behavior.",
+      "next_evidence": null
+    },
+    {
+      "topic": "testing-delivery-operations",
+      "status": "applicable",
+      "reason": "Record fixture and staging results separately before release.",
+      "next_evidence": null
+    }
+  ],
+  "decisions": [],
+  "evidence": [
+    {
+      "claim": "The date filter behavior was exercised with fixture data in the example.",
+      "source": "Fictional issue #12",
+      "revision": null,
+      "environment": "local fixture",
+      "status": "observed"
+    },
+    {
+      "claim": "The record contains no completed staging request-count check.",
+      "source": "Fictional issue #39",
+      "revision": null,
+      "environment": "staging",
+      "status": "not-run"
+    }
+  ]
+}
