@@ -25,6 +25,19 @@ Choose `--host codex` or `--host claude` to install for one host. The installer 
 
 Open a fresh session in the target project. In Codex, select the skill or use `$web-builder-project-planning`. In Claude Code, use `/web-builder-project-planning`. [Codex invocation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) · [Claude Code invocation](https://code.claude.com/docs/en/skills)
 
+### Find `$web-builder-deliver` in Codex
+
+Check for `.agents/skills/web-builder-deliver/SKILL.md` in the project where you want to use the skill. The installer copies the skill and its references into that project.
+
+| What you see | Next step |
+|---|---|
+| The installer reports `Permission denied` or `Read-only file system` for `.agents/` | Choose an existing project with a writable skill directory, or use the disposable project above. Rerun the installer with that project as `--project`. |
+| The skill file is missing | From the Web Builder checkout, run `python3 scripts/install-skills.py --host codex --project "/path/to/website"` with your target project's path. Then open Codex in that project. |
+| The file exists and the skill is missing from `/skills` | Open a fresh Codex session in the target project. Use `/skills` or type `$` to select the skill. |
+| Codex reports a skill context budget warning | The warning concerns the initial skill list Codex sends to the model. Select the skill explicitly with `$web-builder-deliver`. If you still need help loading it, give Codex the path to the installed `SKILL.md`. |
+
+See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) and the [Codex skill list and invocation guide](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills).
+
 | Skill | Use it for |
 |---|---|
 | `web-builder-deliver` | Start or resume work, verify a scoped outcome, and capture knowledge by topic |
