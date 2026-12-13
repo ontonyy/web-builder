@@ -1,4 +1,6 @@
+from contextlib import redirect_stdout
 import errno
+from io import StringIO
 from pathlib import Path
 import runpy
 import tempfile
@@ -31,6 +33,36 @@ class InstallerPreflightTest(unittest.TestCase):
             self.assertIn("Permission denied", str(caught.exception))
             self.assertFalse((project / ".agents/skills").exists())
             self.assertEqual(list(protected.iterdir()), [])
+
+
+class InstallerConflictTest(unittest.TestCase):
+    def test_conflict_lists_differing_paths_and_preserves_installed_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            project = Path(temp)
+            with redirect_stdout(StringIO()):
+                install_pack(project, ("claude",), PACK)
+
+            bundle = project / ".claude/skills/web-builder-deliver"
+            modified = bundle / "SKILL.md"
+            missing = bundle / "references/delivery.md"
+            unexpected = bundle / "local-notes.md"
+            modified.write_text("Locally edited skill\n", encoding="utf-8")
+            missing.unlink()
+            unexpected.write_text("Local notes\n", encoding="utf-8")
+
+            with self.assertRaises(ValueError) as caught:
+                install_pack(project, ("codex", "claude"), PACK)
+
+            message = str(caught.exception)
+            self.assertIn(str(bundle), message)
+            self.assertIn("Modified file SKILL.md", message)
+            self.assertIn("Missing file references/delivery.md", message)
+            self.assertIn("Unexpected file local-notes.md", message)
+            self.assertIn(f"Move the existing bundle outside {bundle.parent}", message)
+            self.assertEqual(modified.read_text(encoding="utf-8"), "Locally edited skill\n")
+            self.assertFalse(missing.exists())
+            self.assertEqual(unexpected.read_text(encoding="utf-8"), "Local notes\n")
+            self.assertFalse((project / ".agents/skills").exists())
 
 
 if __name__ == "__main__":
