@@ -4,20 +4,43 @@ Eight reusable skills for planning a website, understanding an existing reposito
 
 ## Install into a website project
 
-Use Python 3 and run the installer from this checkout. For a first run with Codex, try a disposable project:
+Use Python 3 and run the installer from this checkout.
+
+### Try a small delivery task in Codex
+
+Create a disposable visitor site, install the pack, and open Codex in the site directory.
 
 ```sh
 demo_dir=$(mktemp -d)
 python3 scripts/install-skills.py --host codex --project "$demo_dir"
+cat > "$demo_dir/index.html" <<'HTML'
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Harbor Reading Room</title>
+</head>
+<body>
+  <main>
+    <h1>Harbor Reading Room</h1>
+    <p>Open Saturday from 10:00 to 14:00.</p>
+  </main>
+</body>
+</html>
+HTML
 cd "$demo_dir"
 codex
 ```
 
-Inside Codex, try:
+Enter this prompt in Codex.
 
 ```text
-$web-builder-project-planning Help me plan a small visitor website with opening hours, directions and a contact link. Draft the first milestone and its issues.
+$web-builder-deliver Read the installed delivery.md guide and add a link labeled "Email the reading room" inside the main content of index.html. Set its target to mailto:visits@example.org. Keep the existing heading and opening hours. Verify the link text and target, then report what you checked and the project-relative path to the delivery.md file you opened.
 ```
+
+Check that the page has the email link and that Codex reports its verification and the installed guide at `.agents/skills/web-builder-deliver/references/delivery.md`.
+
+### Install in an existing project
 
 To install into a real project, pass its existing directory to `--project`. From this checkout, `python3 scripts/install-skills.py --host codex --project .` installs the pack here if `.agents/` is writable. If the workspace protects that directory, use a writable target project.
 
