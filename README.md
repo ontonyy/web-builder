@@ -23,6 +23,8 @@ To install into a real project, pass its existing directory to `--project`. From
 
 Choose `--host codex` or `--host claude` to install for one host. The installer places complete skill folders in the target project's `.agents/skills/` for Codex and `.claude/skills/` for Claude Code. An identical install is left in place. If an installed bundle differs, the installer lists the missing, modified, and unexpected files and any symbolic links. Review the paths and move the conflicting bundle outside the host's `skills/` directory before retrying. [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
+If copying stops with an error, fix the cause and rerun the same command from the same Web Builder revision. The installer reuses completed bundles and copies the remaining ones.
+
 Open a fresh session in the target project. In Codex, select the skill or use `$web-builder-project-planning`. In Claude Code, use `/web-builder-project-planning`. [Codex invocation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills) · [Claude Code invocation](https://code.claude.com/docs/en/skills)
 
 ### Find `$web-builder-deliver` in Codex
