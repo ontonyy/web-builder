@@ -60,3 +60,5 @@ For evidence work across one or more repositories, use [topic analysis](guides/t
 Edit guidance in [guides/](guides/README.md). Entry points in `skills/` link to the installed copy of that guidance. Use the installer to assemble complete skill folders, each with its local `references/` directory. The installed copies remain usable if this checkout moves.
 
 Use the [worked examples](guides/examples/README.md) to review both starting paths and a focused issue. See the [workflow validation record](validation/workflow-checks.json) for the walkthroughs completed so far.
+
+For each validation run, record the tested Web Builder commit or content fingerprint, the environment, the tool and host versions used, and the checks and results. Record which host checks exercised installation, discovery, or workflow invocation.
