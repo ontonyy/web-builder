@@ -84,4 +84,6 @@ Edit guidance in [guides/](guides/README.md). Entry points in `skills/` link to 
 
 Use the [worked examples](guides/examples/README.md) to review both starting paths and a focused issue. See the [workflow validation record](validation/workflow-checks.json) for the walkthroughs completed so far.
 
+Use the [builder pilot protocol and results template](validation/builder-pilot.md) to observe a README-first session on a real website task.
+
 For each validation run, record the tested Web Builder commit or content fingerprint, the environment, the tool and host versions used, and the checks and results. Record which host checks exercised installation, discovery, or workflow invocation.
