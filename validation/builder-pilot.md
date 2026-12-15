@@ -51,6 +51,17 @@ Use elapsed `mm:ss` from opening the README for event times. Elapsed time includ
 - Final artifact or diff reference:
 ```
 
+## Choose bounded tasks
+
+Fill this in with each builder before the session. Choose work already present in the builder’s real site or an immediate setup or planning need they actually have. The examples below show suitable boundaries. Replace their sample details with the builder’s own project and confirm the acceptance check with them.
+
+| Builder | Task type | Starting state | One-session outcome | Acceptance check | Earliest useful output |
+|---|---|---|---|---|---|
+| | Existing-site change | Site URL or repository and revision, plus the relevant page or component | One small content or UI change that fits a single session | State the exact page or behavior to inspect, the expected result, and any content or behavior to preserve. Name the preview, test, or direct inspection used to check it. | A preview or artifact the builder could use to review the requested change. |
+| | Setup or planning | Real project brief, repository state, or setup blocker | One concrete setup decision or a short plan for a bounded next slice | List the required setup outcome or plan contents and how the builder will judge each item against their project. | A working setup step or a project-specific plan the builder could act on. |
+
+Keep the outcome small enough to check within the scheduled session. Avoid tasks whose success depends on waiting for another person, deployment, credentials the builder cannot access, or a broad redesign. If a candidate cannot be checked in-session, narrow it or record which acceptance criterion will remain unverified. Do not invent project details before the builder selects the real task.
+
 ## Fictional completed example
 
 ### Builder A · 2026-12-14
