@@ -22,3 +22,9 @@ Record a check's result separately from its evidence status. Record a skipped ap
 - Save a transferable pattern with its applicability, procedure and evidence to check. Leave out project identifiers, original links and distinctive values. Link to the [pattern collection](delivery-patterns.json) and use the [fictional checkpoint](examples/delivery-checkpoint.json) to review the format.
 
 The handoff is ready when the next session can identify the intended revision, current scope, supporting evidence, unresolved checks and the next action. For instructions or tooling, verify the entry point works in a clean environment and that its local links resolve.
+
+## Trace an acceptance check
+
+For behavior that crosses layers, start from the user action and write down the normal entry point, caller identity, state changes, persisted data, and observable result. Open the implementation and tests at the pinned revision. For workflows that span repositories, capture each revision and dirty state independently. Check untracked files before concluding a prior test or artifact is absent.
+
+Use one rendered or request-level check for the complete scoped outcome. Put fixtures at provider boundaries and record which boundary each check substitutes. Use a focused adapter check where provider response shape or failure handling determines the user-visible result. A test definition, local result and hosted result support different claims. Record the command, environment and outcome of each check that ran, and state what observation remains for checks that are unrun or blocked.

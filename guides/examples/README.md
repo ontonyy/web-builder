@@ -33,3 +33,9 @@ Use the [fictional topic evidence](topic-evidence.jsonl) with the [topic analysi
 **Prompt:** “The implementation was merged after we drafted the backlog. Resume the release work and tell me what still needs verification.”
 
 Use the [fictional delivery checkpoint](delivery-checkpoint.json). The tracker and CI records support different facts. Keep the merged change in scope history, leave the failed release check open, and carry the unknown preview state forward.
+
+## Verify a saved-items journey
+
+**Prompt:** “Save a listing from Browse, find it on Saved, remove it, and verify the empty state.”
+
+Exercise both pages through their normal navigation. Supply a listing and an authenticated session at the test boundaries. Check the listing by name on Saved, then remove it through the page and wait for the empty state. If the test replaces the saved-items API responses, add a focused adapter check to show that save and remove each return the updated set for the signed-in user. Record the rendered and adapter checks separately and leave any unrun live-provider check visible.
