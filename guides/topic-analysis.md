@@ -45,3 +45,7 @@ The tool reads Git metadata and transforms the supplied intake. The topic skill 
 ## Check the workflow with fictional data
 
 Run `python3 validation/test-topic-analysis.py` from the pack checkout. The test installs the skills in disposable projects and exercises the packaged command with a fictional repository and input.
+
+## Resume a capture
+
+Run `target` again for each repository and compare its revision with the saved snapshot. Check `git status --short` in each worktree for local edits and untracked evidence. If a revision advanced, identify which claims depend on the changed source and verify them before capturing against the new revision. Preserve earlier observations at their original source revision. An explicit historical revision remains available for replay.
