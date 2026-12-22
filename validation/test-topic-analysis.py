@@ -86,6 +86,26 @@ class TopicAnalysisTest(unittest.TestCase):
         self.assertTrue((first / "report.md").is_file())
         self.assertTrue((changed / "report.md").is_file())
 
+    def test_resume_keeps_old_capture_when_target_advances(self):
+        original = Path(self.capture().stdout.strip())
+        original_report = (original / "report.md").read_bytes()
+        run(
+            "git", "-C", self.repo, "-c", "user.name=Fictional Tester",
+            "-c", "user.email=fictional@example.invalid", "commit",
+            "--allow-empty", "-qm", "Advance fixture",
+        )
+
+        self.assertEqual(Path(self.capture().stdout.strip()), original)
+        updated_revision = json.loads(self.cli("target", "--repo", self.repo).stdout)["revision"]
+        self.assertNotEqual(updated_revision, self.revision)
+        self.revision = updated_revision
+        updated = Path(self.capture().stdout.strip())
+
+        self.assertNotEqual(updated, original)
+        self.assertEqual((original / "report.md").read_bytes(), original_report)
+        summary = json.loads((updated / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["target"]["revision"], updated_revision)
+
     def test_empty_selection_and_duplicate_input(self):
         empty = Path(self.capture(topic="design-content").stdout.strip())
         self.assertEqual(json.loads((empty / "summary.json").read_text())["evidence_count"], 0)
